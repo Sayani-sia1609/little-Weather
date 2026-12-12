@@ -43,27 +43,36 @@ def health_check():
 @app.get("/city/{city_name}")
 async def get_city_weather(city_name: str):
     async with httpx.AsyncClient() as client:
-        geo_url="https://geocoding-api.open-meteo.com/v1/search"
-        geo_params={
+        geo_url = "https://geocoding-api.open-meteo.com/v1/search"
+
+        geo_params = {
             "name": city_name,
             "count": 1,
             "language": "en",
             "format": "json"
         }
-        geo_response = await client.get(geo_url, params=geo_params)
-        if geo_response.status_code != 200: 
-            raise HTTPException(status_code=geo_response.status_code, detail="Error fetching geocoding data")
-        geo_data = geo_response.json()
-        if not geo_data.get("results"):
-            raise HTTPException(status_code=404, detail="City not found")
 
+        geo_response = await client.get(geo_url, params=geo_params)
+
+        if geo_response.status_code != 200:
+            raise HTTPException(
+                status_code=502,
+                detail="Error fetching geocoding data"
+            )
+
+        geo_data = geo_response.json()
+        results = geo_data.get("results", [])
+
+        if not results:
+            raise HTTPException(
+                status_code=404,
+                detail="City not found"
+            )
 
         city = results[0]
-
         latitude = city["latitude"]
         longitude = city["longitude"]
 
-        
         weather_url = "https://api.open-meteo.com/v1/forecast"
 
         weather_params = {
@@ -98,7 +107,6 @@ async def get_city_weather(city_name: str):
 
         weather_data = weather_response.json()
 
-        
         return {
             "city": city["name"],
             "country": city.get("country"),
