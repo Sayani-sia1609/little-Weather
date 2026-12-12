@@ -5,6 +5,7 @@ import WeatherCard from "./components/WeatherCard";
 import SearchBar from "./components/SearchBar";
 import Forecast from "./components/Forecast";
 
+const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
   const [city, setCity] = useState("");
@@ -44,9 +45,9 @@ function App() {
       setError("");
 
       try {
-        const response = await fetch(
-          `http://127.0.0.1:8000/city/${encodeURIComponent(city)}`
-        );
+       const response = await fetch(
+           `${API_URL}/city/${encodeURIComponent(city)}`
+         );
 
         const data = await response.json();
 
