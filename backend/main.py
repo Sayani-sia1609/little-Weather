@@ -15,7 +15,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://little-weather-production.up.railway.app"
+        "https://little-weather-seven.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -57,14 +57,6 @@ async def get_city_weather(city_name: str):
         if not geo_data.get("results"):
             raise HTTPException(status_code=404, detail="City not found")
 
-        geo_data = geo_response.json()
-        results = geo_data.get("results", [])
-
-        if not results:
-            raise HTTPException(
-                status_code=404,
-                detail="City not found"
-            )
 
         city = results[0]
 
