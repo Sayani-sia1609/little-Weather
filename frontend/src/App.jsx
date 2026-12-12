@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
-import WeatherCard from "./components/WeatherCard";
-import SearchBar from "./components/SearchBar";
+import WeatherCard from "./components/weathercard";
+import SearchBar from "./components/searchbar";
 import Forecast from "./components/Forecast";
 
 const API_URL = import.meta.env.VITE_API_URL;
